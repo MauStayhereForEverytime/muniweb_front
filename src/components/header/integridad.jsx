@@ -27,6 +27,12 @@ import integridad20260810 from "../../assets/img/integridad-20260810-principales
 import integridad20260820 from "../../assets/img/integridad-20260820-implementacion.png";
 import integridad20260901 from "../../assets/img/integridad-20260901-plataforma.png";
 import integridad20260907 from "../../assets/img/integridad-20260907-cultura.png";
+import newsAlcaldesa01 from "../../assets/img/news_alcaldesa-01.jpg";
+import newsAlcaldesa02 from "../../assets/img/news_alcaldesa-02.jpg";
+import newsAlcaldesa03 from "../../assets/img/news_alcaldesa-03.jpg";
+import newsAlcaldesa04 from "../../assets/img/news_alcaldesa-04.jpg";
+import newsAlcaldesa05 from "../../assets/img/news_alcaldesa-05.jpg";
+import newsAlcaldesa06 from "../../assets/img/news_alcaldesa-06.jpg";
 
 import rm_256_17092024_pcm from "../../assets/docs/rm_256_17092024_pcm.pdf";
 import rsip_005_30072024_pcm from "../../assets/docs/rsip_005_30072024_pcm.pdf";
@@ -258,8 +264,28 @@ const settings = {
   nextArrow: <NextArrow />,
 };
 
-// Nuevas primero: índice 0 = más reciente. 7 en cara (video UFII + 6 de 2026) + 4 de 2025 en archivo.
+// Nuevas primero: índice 0 = más reciente. 8 en cara (noticia 28/09 + video UFII + 6 de 2026) + 4 de 2025 en archivo.
 const noticias = [
+  {
+    titulo:
+      "MAYNAS IMPULSA UNA CULTURA DE ÉTICA E INTEGRIDAD EN LA FUNCIÓN PÚBLICA",
+    fecha: "Fecha de publicación: 28/09/2026",
+    imagen: newsAlcaldesa01,
+    imagenes: [
+      newsAlcaldesa01,
+      newsAlcaldesa02,
+      newsAlcaldesa03,
+      newsAlcaldesa04,
+      newsAlcaldesa05,
+      newsAlcaldesa06,
+    ],
+    texto: [
+      "La Municipalidad Provincial de Maynas, a través de la Unidad Funcional de Integridad Institucional y la Subgerencia de Gestión de Recursos Humanos, desarrolló una jornada de capacitación sobre “Ética e Integridad en la Función Pública”, presidida por la alcaldesa de Maynas y dirigida a funcionarios y servidores municipales.",
+      "La actividad contó con la ponencia de la Dra. Mery Lidia Aliaga Rezza - Presidenta de la Junta de Fiscales Superiores del Distrito Fiscal de Loreto del Ministerio Público, quien destacó la importancia de promover una gestión basada en la ética, transparencia e integridad.",
+      "Durante la jornada, la alcaldesa de Maynas Abog. Paola Estefania Bances Chávez señaló que cada funcionario y servidor municipal tiene una responsabilidad fundamental al administrar recursos públicos y atender a la ciudadanía. “Debemos actuar siempre con honestidad, transparencia, imparcialidad, responsabilidad y vocación de servicio. La confianza de la ciudadanía se construye con nuestras acciones cotidianas”, enfatizó.",
+      "La capacitación forma parte del compromiso de Maynas con la implementación progresiva del Modelo de Integridad, promoviendo una gestión pública responsable y orientada al interés ciudadano.",
+    ],
+  },
   {
     titulo: "CREACIÓN DE LA UNIDAD FUNCIONAL DE INTEGRIDAD INSTITUCIONAL (UFII)",
     fecha: "Fecha de publicación: 28/09/2026",
@@ -320,7 +346,7 @@ const noticias = [
   },
 ];
 
-const NOTICIAS_CARA_COUNT = 7;
+const NOTICIAS_CARA_COUNT = 8;
 
 const funcionBullets = [
   "La implementación del modelo de integridad,",
@@ -464,6 +490,7 @@ export default function IntegridadInstitucional() {
   const [filtroCategoria, setFiltroCategoria] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedNoticia, setSelectedNoticia] = useState(null);
+  const [galleryIndex, setGalleryIndex] = useState(0);
   const [showArchivo, setShowArchivo] = useState(false);
 
   const noticiasCara = noticias.slice(0, NOTICIAS_CARA_COUNT);
@@ -473,22 +500,37 @@ export default function IntegridadInstitucional() {
 
   const openModal = (noticia) => {
     setSelectedNoticia(noticia);
+    setGalleryIndex(0);
     setModalOpen(true);
   };
 
   const closeModal = () => {
     setModalOpen(false);
     setSelectedNoticia(null);
+    setGalleryIndex(0);
   };
 
   useEffect(() => {
     if (!modalOpen) return undefined;
     const handleKey = (e) => {
       if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft")
+        setGalleryIndex((i) =>
+          selectedNoticia?.imagenes?.length
+            ? (i - 1 + selectedNoticia.imagenes.length) %
+              selectedNoticia.imagenes.length
+            : 0
+        );
+      if (e.key === "ArrowRight")
+        setGalleryIndex((i) =>
+          selectedNoticia?.imagenes?.length
+            ? (i + 1) % selectedNoticia.imagenes.length
+            : 0
+        );
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [modalOpen]);
+  }, [modalOpen, selectedNoticia]);
 
   const filteredData = useMemo(
     () =>
@@ -979,6 +1021,46 @@ export default function IntegridadInstitucional() {
                   preload="auto"
                   className="h-[55vh] w-full object-contain bg-black"
                 />
+              ) : selectedNoticia.imagenes?.length ? (
+                <div className="relative w-full">
+                  <img
+                    src={selectedNoticia.imagenes[galleryIndex]}
+                    alt={`${selectedNoticia.titulo} — foto ${galleryIndex + 1} de ${selectedNoticia.imagenes.length}`}
+                    className="max-h-[55vh] w-full object-contain"
+                  />
+                  {selectedNoticia.imagenes.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        aria-label="Foto anterior"
+                        onClick={() =>
+                          setGalleryIndex((i) =>
+                            (i - 1 + selectedNoticia.imagenes.length) %
+                            selectedNoticia.imagenes.length
+                          )
+                        }
+                        className={`absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-maynas-red text-white flex items-center justify-center ${focusRing}`}
+                      >
+                        <FaChevronLeft />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Foto siguiente"
+                        onClick={() =>
+                          setGalleryIndex(
+                            (i) => (i + 1) % selectedNoticia.imagenes.length
+                          )
+                        }
+                        className={`absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-maynas-red text-white flex items-center justify-center ${focusRing}`}
+                      >
+                        <FaChevronRight />
+                      </button>
+                      <span className="absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-semibold">
+                        {galleryIndex + 1} / {selectedNoticia.imagenes.length}
+                      </span>
+                    </>
+                  )}
+                </div>
               ) : (
                 <img
                   src={selectedNoticia.imagen}
@@ -1002,6 +1084,14 @@ export default function IntegridadInstitucional() {
                 {selectedNoticia.titulo}
               </h3>
               <p className="mt-2 text-gray-500">{selectedNoticia.fecha}</p>
+              {selectedNoticia.texto?.map((parrafo, i) => (
+                <p
+                  key={i}
+                  className="mt-3 text-gray-700 leading-relaxed text-justify"
+                >
+                  {parrafo}
+                </p>
+              ))}
             </div>
 
             {(selectedNoticia.enlace || selectedNoticia.video) && (
