@@ -1,13 +1,13 @@
 # Resumen de sesión — Modernización de la página de Integridad (resultados)
 
 **Fecha:** 24 ago 2026
-**Alcance:** Reescritura de `src/components/header/integridad.jsx` de Bulma + estilos inline a **Tailwind** con la paleta institucional (`maynas-*`) y el patrón de la Home, siguiendo el plan `SESSION_INTEGRIDAD_MODERNIZACION.md`. Sin cambios funcionales (datos, PDFs, lógica de filtros y modal intactos) + mejoras de rendimiento.
+**Alcance:** Reescritura de `src/components/header/integridad.jsx` de Bulma + estilos inline a **Tailwind** con la paleta institucional (`maynas-*`) y el patrón de la Home, siguiendo el plan `06_integridad_modernizacion_24-08-2026.md`. Sin cambios funcionales (datos, PDFs, lógica de filtros y modal intactos) + mejoras de rendimiento.
 
 ---
 
 ## 1. Qué se hizo
 
-Se implementó el plan de modernización documentado en `docs/sessions/SESSION_INTEGRIDAD_MODERNIZACION.md`:
+Se implementó el plan de modernización documentado en `docs/sessions/06_integridad_modernizacion_24-08-2026.md`:
 
 - **Hero contenido**: slider react-slick dentro de `max-w-7xl rounded-xl` con altura fija `h-[420px] sm:h-[480px] md:h-[560px] lg:h-[640px]`, badge de título `bg-maynas-navy/85 backdrop-blur-sm` abajo-izquierda (patrón `Carrousel.jsx`). Eliminados el `100vh` y los márgenes negativos.
 - **Cero Bulma, cero estilos inline, cero márgenes negativos**: solo clases Tailwind con paleta `maynas-*` y fuentes `font-display` / `font-sans`.

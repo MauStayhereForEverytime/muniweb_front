@@ -1,8 +1,8 @@
-# SESSION_SEGURIDAD_PENDIENTES.md — Estado de la seguridad y pendientes (cargar en contexto)
+# 09_seguridad_pendientes_02-09-2026.md — Estado de la seguridad y pendientes (cargar en contexto)
 
 > **Documento de estado** de la auditoría de seguridad multi-repo. Autocontenido: cargar este archivo en contexto para retomar el trabajo sin releer las sesiones completas.
 > Fecha de última actualización: **2026-09-02**.
-> Fuentes: `muniweb_back/docs/sessions/SESSION_SEGURIDAD.md` (auditorías + plan + ejecución §9) · este repo `docs/sessions/SESSION_SEGURIDAD_DEPS.md` (detalle del Bloque A).
+> Fuentes: `muniweb_back/docs/sessions/02_seguridad_24-08-2026.md` (auditorías + plan + ejecución §9) · este repo `docs/sessions/08_seguridad_deps_27-08-2026.md` (detalle del Bloque A).
 
 ---
 
@@ -23,7 +23,7 @@
 
 ## 2. BLOQUE A — EJECUTADO (este repo)
 
-Detalle operativo en `SESSION_SEGURIDAD_DEPS.md`. Estado verificado 2026-09-02 contra `package.json` + `pnpm audit`:
+Detalle operativo en `08_seguridad_deps_27-08-2026.md`. Estado verificado 2026-09-02 contra `package.json` + `pnpm audit`:
 
 | # | Acción | Estado |
 |---|---|---|
@@ -66,7 +66,7 @@ Detalle operativo en `SESSION_SEGURIDAD_DEPS.md`. Estado verificado 2026-09-02 c
 
 ## 6. PENDIENTE — C5: credenciales documentadas
 
-`mauri/admin123` (Django admin) y `admin@muniweb.local/admin123`: cambiar en BD y purgar de `muniweb_back/doc(s)/session.md` y del skill `muniweb_front/.opencode/skills/muniweb-fullstack/SKILL.md`.
+`mauri/admin123` (Django admin) y `admin@muniweb.local/admin123`: cambiar en BD y purgar de `muniweb_back/docs/sessions/01_session_19-08-2026.md` y del skill `muniweb_front/.opencode/skills/muniweb-fullstack/SKILL.md`.
 
 ---
 

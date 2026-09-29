@@ -9,7 +9,7 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased] — Seguridad Fase 3: validación de imágenes subidas (A3)
 
-**Fecha: 2026-09-02. Ver `docs/sessions/SESSION_SEGURIDAD_PENDIENTES.md` §4 y `muniweb_back/docs/sessions/SESSION_SEGURIDAD.md` §11.**
+**Fecha: 2026-09-02. Ver `docs/sessions/09_seguridad_pendientes_02-09-2026.md` §4 y `muniweb_back/docs/sessions/02_seguridad_24-08-2026.md` §11.**
 
 ### Added
 - **`src/utils/validateImage.js`**: `validateImageFile(file)` + `pickValidImageFile(e)` — pre-check client-side de extensión (jpg/jpeg/png/gif/webp), content-type y tamaño (≤5 MB, mismos criterios que `muniweb_backend/validators.py`); si falla, alerta, limpia el input y devuelve `null`.
@@ -25,7 +25,7 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased] — Seguridad Fase 2: sanitización XSS en el render (C3)
 
-**Fecha: 2026-09-02. Ver `docs/sessions/SESSION_SEGURIDAD_PENDIENTES.md` §3 y `muniweb_back/docs/sessions/SESSION_SEGURIDAD.md` §10.**
+**Fecha: 2026-09-02. Ver `docs/sessions/09_seguridad_pendientes_02-09-2026.md` §3 y `muniweb_back/docs/sessions/02_seguridad_24-08-2026.md` §10.**
 
 ### Added
 - **`dompurify`** a dependencias y nuevo **`src/utils/sanitize.js`** que exporta `sanitizeHtml()` (perfil `html`, hook que fuerza `rel=noopener noreferrer` en enlaces `target="_blank"`, `FORBID_TAGS` de refuerzo).
@@ -51,7 +51,7 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 ### Notes
 - Sin cambios funcionales: contenido, array `data`, PDFs, lógica de filtros y modal intactos.
 - `pnpm run build` ✓; `pnpm run lint` sin errores nuevos en `integridad.jsx` (el resto son preexistentes).
-- Resumen de sesión: `docs/sessions/SESSION_INTEGRIDAD_RESULTADOS.md` (plan original: `SESSION_INTEGRIDAD_MODERNIZACION.md`).
+- Resumen de sesión: `docs/sessions/07_integridad_resultados_24-08-2026.md` (plan original: `06_integridad_modernizacion_24-08-2026.md`).
 
 ---
 
@@ -61,7 +61,7 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 - **Banner de noticias** en la sección de Eventos (`src/components/home/eventos/Eventos.jsx`): enlace full-width con imagen a `https://www.gob.pe/institucion/munimaynas/noticias` (abre en nueva pestaña).
 - **Nueva página admin "Eventos"** (`src/components/administrable/eventos/EventosAdmin.jsx`) registrada en el sidebar del Dashboard: CRUD de eventos (agregar/editar/eliminar) + **checkbox de visibilidad** que habilita/deshabilita la sección de eventos en la Home.
 - **Servicio de visibilidad** en `eventService.js`: `fetchEventVisibility()` (GET) y `updateEventVisibility(visible)` (PUT con `requiresAuth: true`).
-- Resumen de sesión: `docs/sessions/SESSION_EVENTOS_NOTICIAS.md`.
+- Resumen de sesión: `docs/sessions/05_eventos_noticias_24-08-2026.md`.
 
 ### Changed
 - **`Eventos.jsx`**: la grilla de eventos (tarjetas + placeholder "No hay eventos disponibles") se envuelve en `{visible && ...}`. Con visibilidad desactivada solo se muestra el banner de noticias; con visibilidad activada se muestran las tarjetas o el placeholder si no hay eventos.
@@ -81,7 +81,7 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 ### Added
 - **Reorganización documental**: sesiones movidas de `doc/` a `docs/sessions/` (convención estándar del proyecto).
 - **`AGENTS.md`** en la raíz con instrucciones para agentes IA.
-- Auditoría de seguridad de ambos repos documentada en `muniweb_back/docs/sessions/SESSION_SEGURIDAD.md` (referencia cruzada).
+- Auditoría de seguridad de ambos repos documentada en `muniweb_back/docs/sessions/02_seguridad_24-08-2026.md` (referencia cruzada).
 
 ### Security
 Hallazgos del frontend (pendientes de remediación):
@@ -93,7 +93,7 @@ Hallazgos del frontend (pendientes de remediación):
 - `logout()` en `api.js` redirige a URL relativa rota (`muniweb/login`).
 
 ### Notes
-- Decisión de negocio: fase 1 = migrar las llamadas de escritura a `apiClient` con `requiresAuth: true` (renovación automática de token en 401). Archivos afectados listados en SESSION_SEGURIDAD.md §3.3.
+- Decisión de negocio: fase 1 = migrar las llamadas de escritura a `apiClient` con `requiresAuth: true` (renovación automática de token en 401). Archivos afectados listados en 02_seguridad_24-08-2026.md §3.3.
 
 ---
 

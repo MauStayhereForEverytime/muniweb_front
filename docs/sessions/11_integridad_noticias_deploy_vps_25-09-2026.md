@@ -9,7 +9,7 @@ las 4 de 2025 en archivo, y desplegar al VPS viejo sin tocar la base del sitio.
 
 ## 1. Contexto
 
-Continúa de `SESSION_INTEGRIDAD_DEPLOY_VPS.md` (7 sep 2026) y su addendum
+Continúa de `10_integridad_deploy_vps_07-09-2026.md` (7 sep 2026) y su addendum
 (8 sep 2026). La página `/integridad` del VPS (Bulma→Tailwind portada) mostraba
 4 noticias hardcodeadas en layout 1 destacada + 3 laterales. Llegaron 6 flyers
 nuevos (PNG ~1.5 MB, 16:9) y se necesitaba: las 4 más recientes "dando la cara",
@@ -71,7 +71,7 @@ CORRUPCIÓN (tilde en Ó). Los flyers finales (`*_nueva.png`) ya traían
 
 ## 5. Deploy al VPS
 
-Procedimiento idéntico a `SESSION_INTEGRIDAD_DEPLOY_VPS.md`:
+Procedimiento idéntico a `10_integridad_deploy_vps_07-09-2026.md`:
 
 | # | Acción | Detalle |
 |---|---|---|

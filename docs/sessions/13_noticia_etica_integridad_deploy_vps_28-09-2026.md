@@ -10,7 +10,7 @@ en el modal, y deploy al VPS viejo.
 
 ## 1. Contexto
 
-Continúa de `SESSION_INTEGRIDAD_VIDEO_UFII_DEPLOY_VPS.md` (28 sep 2026, video
+Continúa de `12_integridad_video_ufii_deploy_vps_28-09-2026.md` (28 sep 2026, video
 UFII). El mismo día llegó la noticia de la jornada de capacitación "Ética e
 Integridad en la Función Pública" con 6 fotos del evento. Pedido: publicarla
 como la noticia **más notoria** (card destacada, por delante del video UFII que

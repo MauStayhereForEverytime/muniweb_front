@@ -1,7 +1,7 @@
-# SESSION_SEGURIDAD_DEPS.md — Remediación de vulnerabilidades npm (frontend)
+# 08_seguridad_deps_27-08-2026.md — Remediación de vulnerabilidades npm (frontend)
 
 > Sesión 2 de seguridad, parte frontend. Fecha: 2026-08-27.
-> Plan completo (frontend + backend) y hallazgos del backend: `muniweb_back/docs/sessions/SESSION_SEGURIDAD.md` §7-§8.
+> Plan completo (frontend + backend) y hallazgos del backend: `muniweb_back/docs/sessions/02_seguridad_24-08-2026.md` §7-§8.
 > Estado: **PENDIENTE DE EJECUTAR**.
 
 ---

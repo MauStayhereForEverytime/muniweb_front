@@ -1,7 +1,7 @@
 # Resumen de sesión — Deploy de Integridad modernizada al VPS (sitio viejo)
 
 **Fecha:** 7 sep 2026
-**Alcance:** Portar el diseño validado de `src/components/header/integridad.jsx` (local, Tailwind, ver `SESSION_INTEGRIDAD_MODERNIZACION.md`) al proyecto antiguo que corre en el VPS (Bulma), publicando solo esa página sin tumbar el sitio, con rollback disponible.
+**Alcance:** Portar el diseño validado de `src/components/header/integridad.jsx` (local, Tailwind, ver `06_integridad_modernizacion_24-08-2026.md`) al proyecto antiguo que corre en el VPS (Bulma), publicando solo esa página sin tumbar el sitio, con rollback disponible.
 
 ---
 

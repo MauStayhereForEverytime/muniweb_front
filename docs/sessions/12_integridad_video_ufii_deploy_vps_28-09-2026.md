@@ -9,7 +9,7 @@ INSTITUCIONAL (UFII)" (28/09/2026) con video en "Difusiones y noticias" de
 
 ## 1. Contexto
 
-Continúa de `SESSION_INTEGRIDAD_NOTICIAS_DEPLOY_VPS.md` (25 sep 2026). Llegó el
+Continúa de `11_integridad_noticias_deploy_vps_25-09-2026.md` (25 sep 2026). Llegó el
 video oficial de creación de la UFII:
 `https://munimaynas.gob.pe/DOCUMENTOS_VARIOS/VIDEO-UFII-28-09-26.mp4`
 (mp4 vertical 1:26, 10.4 MB). Pedido: publicarlo como noticia del 28/09/2026
