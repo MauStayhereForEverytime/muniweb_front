@@ -3,21 +3,36 @@ import { useState, useEffect, useMemo } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { FaCheck, FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import {
+  FaCheck,
+  FaChevronLeft,
+  FaChevronRight,
+  FaPlay,
+} from "react-icons/fa";
 
 import Header from "../Header";
 import Footer from "../Footer";
 import SectionHeader from "../home/SectionHeader";
 import "../home/carrousel/home-carousel.css";
 
-import maynas2 from "../../assets/img/sargentolorespalza.jpg";
 import grafico from "../../assets/img/raficooo.png";
 import image from "../../assets/img/image.png";
-import plaza from "../../assets/img/plazasarg.png";
 import integridad from "../../assets/img/integridad.jpg";
 import servdania from "../../assets/img/serviciociudadania.jpg";
 import pubwebfi from "../../assets/img/pubwebfi.png";
 import integridad2 from "../../assets/img/integridad2.png";
+import integridad20260609 from "../../assets/img/integridad-20260609-finalidad.png";
+import integridad20260713 from "../../assets/img/integridad-20260713-pantallazo.png";
+import integridad20260810 from "../../assets/img/integridad-20260810-principales.png";
+import integridad20260820 from "../../assets/img/integridad-20260820-implementacion.png";
+import integridad20260901 from "../../assets/img/integridad-20260901-plataforma.png";
+import integridad20260907 from "../../assets/img/integridad-20260907-cultura.png";
+import newsAlcaldesa01 from "../../assets/img/news_alcaldesa-01.jpg";
+import newsAlcaldesa02 from "../../assets/img/news_alcaldesa-02.jpg";
+import newsAlcaldesa03 from "../../assets/img/news_alcaldesa-03.jpg";
+import newsAlcaldesa04 from "../../assets/img/news_alcaldesa-04.jpg";
+import newsAlcaldesa05 from "../../assets/img/news_alcaldesa-05.jpg";
+import newsAlcaldesa06 from "../../assets/img/news_alcaldesa-06.jpg";
 
 import rm_256_17092024_pcm from "../../assets/docs/rm_256_17092024_pcm.pdf";
 import rsip_005_30072024_pcm from "../../assets/docs/rsip_005_30072024_pcm.pdf";
@@ -36,10 +51,10 @@ import ley_28024_23062003 from "../../assets/docs/ley_28024_23062003.pdf";
 
 const data = [
   {
-    fecha: "05/02/2026",
+    fecha: "17/04/2026",
     detalle: "COMPROMISO DE INTEGRIDAD INSTITUCIONAL",
     categoria: "Institucional",
-    pdf: "https://www.munimaynas.gob.pe/DOCUMENTOS_VARIOS/COMPROMISO DE INTEGRIDAD INSTITUCIONAL_0001.pdf",
+    pdf: "https://www.gob.pe/institucion/munimaynas/informes-publicaciones/8029515-compromiso-de-integridad-institucional-n-001-vigente",
   },
   {
     fecha: "21/01/2026",
@@ -210,7 +225,7 @@ const años = [
 ];
 const categorias = ["Nacional", "Institucional"];
 
-const sliderImages = [maynas2, plaza, grafico, image];
+const sliderImages = [grafico, image];
 
 // eslint-disable-next-line react/prop-types
 const PrevArrow = ({ onClick }) => (
@@ -249,7 +264,64 @@ const settings = {
   nextArrow: <NextArrow />,
 };
 
+// Nuevas primero: índice 0 = más reciente. 8 en cara (noticia 28/09 + video UFII + 6 de 2026) + 4 de 2025 en archivo.
 const noticias = [
+  {
+    titulo:
+      "MAYNAS IMPULSA UNA CULTURA DE ÉTICA E INTEGRIDAD EN LA FUNCIÓN PÚBLICA",
+    fecha: "Fecha de publicación: 28/09/2026",
+    imagen: newsAlcaldesa01,
+    imagenes: [
+      newsAlcaldesa01,
+      newsAlcaldesa02,
+      newsAlcaldesa03,
+      newsAlcaldesa04,
+      newsAlcaldesa05,
+      newsAlcaldesa06,
+    ],
+    texto: [
+      "La Municipalidad Provincial de Maynas, a través de la Unidad Funcional de Integridad Institucional y la Subgerencia de Gestión de Recursos Humanos, desarrolló una jornada de capacitación sobre “Ética e Integridad en la Función Pública”, presidida por la alcaldesa de Maynas y dirigida a funcionarios y servidores municipales.",
+      "La actividad contó con la ponencia de la Dra. Mery Lidia Aliaga Rezza - Presidenta de la Junta de Fiscales Superiores del Distrito Fiscal de Loreto del Ministerio Público, quien destacó la importancia de promover una gestión basada en la ética, transparencia e integridad.",
+      "Durante la jornada, la alcaldesa de Maynas Abog. Paola Estefania Bances Chávez señaló que cada funcionario y servidor municipal tiene una responsabilidad fundamental al administrar recursos públicos y atender a la ciudadanía. “Debemos actuar siempre con honestidad, transparencia, imparcialidad, responsabilidad y vocación de servicio. La confianza de la ciudadanía se construye con nuestras acciones cotidianas”, enfatizó.",
+      "La capacitación forma parte del compromiso de Maynas con la implementación progresiva del Modelo de Integridad, promoviendo una gestión pública responsable y orientada al interés ciudadano.",
+    ],
+  },
+  {
+    titulo: "CREACIÓN DE LA UNIDAD FUNCIONAL DE INTEGRIDAD INSTITUCIONAL (UFII)",
+    fecha: "Fecha de publicación: 28/09/2026",
+    video: "/videos/VIDEO-UFII-28-09-26.mp4",
+    enlace: "https://munimaynas.gob.pe/DOCUMENTOS_VARIOS/VIDEO-UFII-28-09-26.mp4",
+  },
+  {
+    titulo: "CULTURA DE INTEGRIDAD",
+    fecha: "Fecha de publicación: 07/09/2026",
+    imagen: integridad20260907,
+  },
+  {
+    titulo: "PLATAFORMA DE DENUNCIAS DE CORRUPCIÓN",
+    fecha: "Fecha de publicación: 01/09/2026",
+    imagen: integridad20260901,
+  },
+  {
+    titulo: "IMPLEMENTACIÓN DEL MODELO DE INTEGRIDAD",
+    fecha: "Fecha de publicación: 20/08/2026",
+    imagen: integridad20260820,
+  },
+  {
+    titulo: "PRINCIPALES FUNCIONES DE LA UFII",
+    fecha: "Fecha de publicación: 10/08/2026",
+    imagen: integridad20260810,
+  },
+  {
+    titulo: "CUMPLIMIENTO DE LAS FUNCIONES DE UFII",
+    fecha: "Fecha de publicación: 13/07/2026",
+    imagen: integridad20260713,
+  },
+  {
+    titulo: "FINALIDAD DEL MODELO DE INTEGRIDAD",
+    fecha: "Fecha de publicación: 09/06/2026",
+    imagen: integridad20260609,
+  },
   {
     titulo: "¡CAPACITACIÓN: IMPLEMENTACIÓN DE MODELO DE INTEGRIDAD!",
     fecha: "Fecha de publicación: 26/09/2025",
@@ -273,6 +345,8 @@ const noticias = [
     imagen: pubwebfi,
   },
 ];
+
+const NOTICIAS_CARA_COUNT = 8;
 
 const funcionBullets = [
   "La implementación del modelo de integridad,",
@@ -342,6 +416,73 @@ const categoriaBadge = (cat) =>
     ? "bg-maynas-red/10 text-maynas-red"
     : "bg-maynas-navy/10 text-maynas-navy";
 
+// Miniatura reutilizable: video (primer frame + badge play) o imagen.
+/* eslint-disable react/prop-types -- componente interno, forma de noticia fija */
+function MediaPreview({ noticia, featured = false }) {
+  if (noticia.video) {
+    return (
+      <div
+        className={`relative w-full bg-gray-900 ${featured ? "h-[320px] md:h-[400px]" : "h-full"}`}
+      >
+        <video
+          src={`${noticia.video}#t=0.1`}
+          muted
+          playsInline
+          preload="metadata"
+          className={`w-full h-full pointer-events-none ${featured ? "object-contain" : "object-cover transition-transform duration-500 group-hover:scale-105"}`}
+        />
+        <span
+          className="absolute inset-0 flex items-center justify-center"
+          aria-hidden="true"
+        >
+          <span className="w-12 h-12 rounded-full bg-maynas-red/90 text-white flex items-center justify-center shadow-lg">
+            <FaPlay className="ml-0.5" />
+          </span>
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={noticia.imagen}
+      alt={noticia.titulo}
+      className={
+        featured
+          ? "w-full h-auto object-contain"
+          : "w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+      }
+    />
+  );
+}
+/* eslint-enable react/prop-types */
+
+// Card pequeña reutilizable: laterales de cara + grid resto cara + archivo.
+/* eslint-disable react/prop-types -- componente interno, forma de noticia fija */
+function NoticiaCard({ noticia, onOpen }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(noticia)}
+      className={`group flex flex-col flex-1 min-h-0 w-full text-left bg-white rounded-xl overflow-hidden ring-1 ring-gray-200 shadow-sm hover:shadow-lg transition-all duration-300 ${focusRing}`}
+    >
+      <div className="h-36 xl:h-44 shrink-0 w-full bg-gray-100 overflow-hidden">
+        <MediaPreview noticia={noticia} />
+      </div>
+      <div className="p-4 flex flex-col flex-1">
+        <h3 className="font-display font-bold text-maynas-navy group-hover:text-maynas-red transition-colors duration-200 line-clamp-2">
+          {noticia.titulo}
+        </h3>
+        <p className="mt-1.5 text-xs text-gray-500">{noticia.fecha}</p>
+        <span className="mt-auto pt-2 inline-flex items-center gap-1 text-sm font-semibold text-maynas-red group-hover:underline">
+          Ver más →
+        </span>
+      </div>
+    </button>
+  );
+}
+/* eslint-enable react/prop-types */
+
 export default function IntegridadInstitucional() {
   const [filtroDetalle, setFiltroDetalle] = useState("");
   const [filtroMes, setFiltroMes] = useState("");
@@ -349,25 +490,47 @@ export default function IntegridadInstitucional() {
   const [filtroCategoria, setFiltroCategoria] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedNoticia, setSelectedNoticia] = useState(null);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [showArchivo, setShowArchivo] = useState(false);
+
+  const noticiasCara = noticias.slice(0, NOTICIAS_CARA_COUNT);
+  const noticiasArchivo = noticias.slice(NOTICIAS_CARA_COUNT);
+  const noticiaDestacada = noticiasCara[0];
+  const noticiasCaraResto = noticiasCara.slice(1);
 
   const openModal = (noticia) => {
     setSelectedNoticia(noticia);
+    setGalleryIndex(0);
     setModalOpen(true);
   };
 
   const closeModal = () => {
     setModalOpen(false);
     setSelectedNoticia(null);
+    setGalleryIndex(0);
   };
 
   useEffect(() => {
     if (!modalOpen) return undefined;
     const handleKey = (e) => {
       if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft")
+        setGalleryIndex((i) =>
+          selectedNoticia?.imagenes?.length
+            ? (i - 1 + selectedNoticia.imagenes.length) %
+              selectedNoticia.imagenes.length
+            : 0
+        );
+      if (e.key === "ArrowRight")
+        setGalleryIndex((i) =>
+          selectedNoticia?.imagenes?.length
+            ? (i + 1) % selectedNoticia.imagenes.length
+            : 0
+        );
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [modalOpen]);
+  }, [modalOpen, selectedNoticia]);
 
   const filteredData = useMemo(
     () =>
@@ -509,25 +672,21 @@ export default function IntegridadInstitucional() {
               <div className="lg:col-span-2">
                 <button
                   type="button"
-                  onClick={() => openModal(noticias[0])}
-                  className={`group flex flex-col h-full w-full text-left bg-white rounded-xl overflow-hidden ring-1 ring-gray-200 shadow-sm hover:shadow-lg transition-all duration-300 ${focusRing}`}
+                  onClick={() => openModal(noticiaDestacada)}
+                  className={`group flex flex-col w-full text-left bg-white rounded-xl overflow-hidden ring-1 ring-gray-200 shadow-sm hover:shadow-lg transition-all duration-300 ${focusRing}`}
                 >
-                  <div className="flex-1 min-h-64 md:min-h-80 bg-gray-100 overflow-hidden">
-                    <img
-                      src={noticias[0].imagen}
-                      alt={noticias[0].titulo}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
+                  <div className="bg-gray-100 overflow-hidden">
+                    <MediaPreview noticia={noticiaDestacada} featured />
                   </div>
                   <div className="p-5 md:p-6 bg-maynas-navy flex flex-col">
                     <p className="text-[11px] uppercase tracking-[0.2em] text-white/70">
                       Noticia destacada
                     </p>
                     <h3 className="font-display font-bold text-xl md:text-2xl text-white mt-1 leading-snug line-clamp-2">
-                      {noticias[0].titulo}
+                      {noticiaDestacada.titulo}
                     </h3>
                     <p className="mt-1.5 text-xs text-white/85">
-                      {noticias[0].fecha}
+                      {noticiaDestacada.fecha}
                     </p>
                     <span className="mt-auto pt-2 inline-flex items-center gap-1 text-sm font-semibold text-maynas-red group-hover:underline">
                       Ver más →
@@ -537,35 +696,58 @@ export default function IntegridadInstitucional() {
               </div>
 
               <div className="flex flex-col gap-6">
-                {noticias.slice(1).map((noticia, index) => (
-                  <button
-                    key={index}
-                    type="button"
-                    onClick={() => openModal(noticia)}
-                    className={`group flex flex-col flex-1 min-h-0 w-full text-left bg-white rounded-xl overflow-hidden ring-1 ring-gray-200 shadow-sm hover:shadow-lg transition-all duration-300 ${focusRing}`}
-                  >
-                    <div className="flex-1 min-h-32 md:min-h-40 bg-gray-100 overflow-hidden">
-                      <img
-                        src={noticia.imagen}
-                        alt={noticia.titulo}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="p-4 flex flex-col">
-                      <h3 className="font-display font-bold text-maynas-navy group-hover:text-maynas-red transition-colors duration-200 line-clamp-2">
-                        {noticia.titulo}
-                      </h3>
-                      <p className="mt-1.5 text-xs text-gray-500">
-                        {noticia.fecha}
-                      </p>
-                      <span className="mt-auto pt-2 inline-flex items-center gap-1 text-sm font-semibold text-maynas-red group-hover:underline">
-                        Ver más →
-                      </span>
-                    </div>
-                  </button>
+                {noticiasCaraResto.slice(0, 2).map((noticia) => (
+                  <NoticiaCard
+                    key={`${noticia.fecha}-${noticia.titulo}`}
+                    noticia={noticia}
+                    onOpen={openModal}
+                  />
                 ))}
               </div>
             </div>
+
+            {noticiasCaraResto.slice(2).length > 0 && (
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {noticiasCaraResto.slice(2).map((noticia) => (
+                  <NoticiaCard
+                    key={`${noticia.fecha}-${noticia.titulo}`}
+                    noticia={noticia}
+                    onOpen={openModal}
+                  />
+                ))}
+              </div>
+            )}
+
+            {noticiasArchivo.length > 0 && (
+              <div className="mt-10 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowArchivo((v) => !v)}
+                  aria-expanded={showArchivo}
+                  aria-controls="archivo-noticias"
+                  className={`inline-flex items-center gap-2 border border-maynas-navy text-maynas-navy px-5 py-2.5 rounded-md text-sm font-semibold hover:bg-maynas-navy hover:text-white transition-colors ${focusRing}`}
+                >
+                  {showArchivo
+                    ? "Ver menos noticias ↑"
+                    : `Ver más noticias (${noticiasArchivo.length}) ↓`}
+                </button>
+
+                {showArchivo && (
+                  <div
+                    id="archivo-noticias"
+                    className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left"
+                  >
+                    {noticiasArchivo.map((noticia) => (
+                      <NoticiaCard
+                        key={`${noticia.fecha}-${noticia.titulo}`}
+                        noticia={noticia}
+                        onOpen={openModal}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </section>
 
           <section className="py-12 md:py-16">
@@ -830,11 +1012,62 @@ export default function IntegridadInstitucional() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative w-full bg-gray-100 flex items-center justify-center flex-shrink-0">
-              <img
-                src={selectedNoticia.imagen}
-                alt={selectedNoticia.titulo}
-                className="max-h-[55vh] w-full object-contain"
-              />
+              {selectedNoticia.video ? (
+                <video
+                  src={`${selectedNoticia.video}#t=0.1`}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="auto"
+                  className="h-[55vh] w-full object-contain bg-black"
+                />
+              ) : selectedNoticia.imagenes?.length ? (
+                <div className="relative w-full">
+                  <img
+                    src={selectedNoticia.imagenes[galleryIndex]}
+                    alt={`${selectedNoticia.titulo} — foto ${galleryIndex + 1} de ${selectedNoticia.imagenes.length}`}
+                    className="max-h-[55vh] w-full object-contain"
+                  />
+                  {selectedNoticia.imagenes.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        aria-label="Foto anterior"
+                        onClick={() =>
+                          setGalleryIndex((i) =>
+                            (i - 1 + selectedNoticia.imagenes.length) %
+                            selectedNoticia.imagenes.length
+                          )
+                        }
+                        className={`absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-maynas-red text-white flex items-center justify-center ${focusRing}`}
+                      >
+                        <FaChevronLeft />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Foto siguiente"
+                        onClick={() =>
+                          setGalleryIndex(
+                            (i) => (i + 1) % selectedNoticia.imagenes.length
+                          )
+                        }
+                        className={`absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-maynas-red text-white flex items-center justify-center ${focusRing}`}
+                      >
+                        <FaChevronRight />
+                      </button>
+                      <span className="absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-semibold">
+                        {galleryIndex + 1} / {selectedNoticia.imagenes.length}
+                      </span>
+                    </>
+                  )}
+                </div>
+              ) : (
+                <img
+                  src={selectedNoticia.imagen}
+                  alt={selectedNoticia.titulo}
+                  className="max-h-[55vh] w-full object-contain"
+                />
+              )}
               <button
                 type="button"
                 onClick={closeModal}
@@ -851,17 +1084,27 @@ export default function IntegridadInstitucional() {
                 {selectedNoticia.titulo}
               </h3>
               <p className="mt-2 text-gray-500">{selectedNoticia.fecha}</p>
+              {selectedNoticia.texto?.map((parrafo, i) => (
+                <p
+                  key={i}
+                  className="mt-3 text-gray-700 leading-relaxed text-justify"
+                >
+                  {parrafo}
+                </p>
+              ))}
             </div>
 
-            {selectedNoticia.enlace && (
+            {(selectedNoticia.enlace || selectedNoticia.video) && (
               <div className="p-4 border-t bg-gray-50 flex justify-end items-center flex-shrink-0">
                 <a
-                  href={selectedNoticia.enlace}
+                  href={selectedNoticia.enlace || selectedNoticia.video}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`bg-maynas-navy text-white px-5 py-2.5 rounded-md font-semibold hover:bg-maynas-red transition-colors ${focusRing}`}
                 >
-                  Ver más →
+                  {selectedNoticia.video
+                    ? "Abrir video en otra pestaña →"
+                    : "Ver más →"}
                 </a>
               </div>
             )}

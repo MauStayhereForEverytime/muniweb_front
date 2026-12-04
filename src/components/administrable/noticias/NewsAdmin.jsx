@@ -1,4 +1,6 @@
 import { FaEdit, FaTrash, FaSearchPlus } from 'react-icons/fa';
+import { sanitizeHtml } from '../../../utils/sanitize';
+import { pickValidImageFile } from '../../../utils/validateImage';
 import { useState, useEffect } from 'react';
 import { fetchNews, createNews, updateNews, deleteNews, mediaUrl } from '../../../services/newsService';
 import QuillEditor from '../../noticias/QuillEditor';
@@ -130,7 +132,7 @@ const NewsAdmin = () => {
   };
 
   const handleFileChange = async (e) => {
-    const file = e.target.files[0];
+    const file = pickValidImageFile(e);
     if (!file) return;
     setForm({ ...form, new_txt_urlimage: file });
     setPreview(URL.createObjectURL(file));
@@ -143,6 +145,7 @@ const NewsAdmin = () => {
   const contentChars = (f) => stripHtml(f.new_txt_content).length;
 
   const isFormValid = (f) => {
+    if (editingId) return true;
     if (!f.new_txt_urlimage) return false;
     if (hasText(f)) {
       return contentChars(f) >= MIN_CONTENT_CHARS;
@@ -230,7 +233,7 @@ const NewsAdmin = () => {
           Contenido (cuerpo largo)
         </label>
         <QuillEditor value={form.new_txt_content} onChange={(v) => setForm({ ...form, new_txt_content: v })} />
-        {renderContentBadge(contentChars(form), hasText(form))}
+        {renderContentBadge(contentChars(form), !editingId && hasText(form))}
         <input
           className="w-full p-2 mb-2 mt-2 border rounded"
           type="file"
@@ -362,7 +365,7 @@ const NewsAdmin = () => {
               value={form.new_txt_content}
               onChange={(v) => setForm({ ...form, new_txt_content: v })}
             />
-            {renderContentBadge(contentChars(form), hasText(form))}
+            {renderContentBadge(contentChars(form), !editingId && hasText(form))}
             <input
               className="w-full p-2 mb-2 mt-2 border rounded"
               type="file"
@@ -447,7 +450,7 @@ const NewsAdmin = () => {
               {viewingItem.fields.new_txt_content && (
                 <div
                   className="prose max-w-none text-gray-800"
-                  dangerouslySetInnerHTML={{ __html: viewingItem.fields.new_txt_content }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(viewingItem.fields.new_txt_content) }}
                 />
               )}
             </div>
