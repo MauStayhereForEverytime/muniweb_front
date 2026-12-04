@@ -34,7 +34,7 @@ function Ciudad() {
           alt="Banner principal de Maynas"
           
         />
-        <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50">
+        <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-20">
           <h1 className="text-3xl md:text-5xl font-bold text-white drop-shadow-lg">
             Bienvenidos a Maynas
           </h1>
